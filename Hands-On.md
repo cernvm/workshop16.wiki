@@ -17,13 +17,13 @@ In order to start the local CernVM:
 1. Install vagrant
 2. Open a terminal on your laptop, create a new directory for this tutorial (``$TutorialHome``) and change to it
 3. Download the CernVM vagrant image from http://cernvm.cern.ch/releases/production/cernvm-3.6.5.box
-4. Run within the ``$TutorialHome`` directory
+4. Run within the ``$TutorialHome`` directory:
 
-    vagrant vagrant box add --name cernvm cernvm-3.6.5.box
-    vagrant init cernvm
-    vagrant up
-    vagrant ssh
+        vagrant vagrant box add --name cernvm cernvm-3.6.5.box
+        vagrant init cernvm
+        vagrant up
+        vagrant ssh
 
-5. You are now inside the virtual machine as user ``vagrant''.  Change directory to /vagrant, which is ``$TutorialHome`` shared with your VM.
+5. You are now inside the virtual machine as user ``vagrant``.  Change directory to /vagrant, which is ``$TutorialHome`` shared with your VM.
 
 ## Fleet on AWS
