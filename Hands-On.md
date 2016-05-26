@@ -54,7 +54,23 @@ For the next few steps, we will use the command line interface in CernVM:
         ec2-register cernvm3/cernvm-3.6.5.x86_64.fat.manifest.xml -a x86_64  -d "CernVM image for $YourUserName" -n $YourUserName
         ec2-describe-images
 
+## Start the Master
 
+We are now set to start virtual machines.  We will use contextualization to create a CernVM master node and two CernVM worker nodes.
 
-## Fleet on AWS
+1. Create a file ``master.context`` with the following content
 
+        [amiconfig]
+        plugins=cernvm squid workqueue
+        
+        [squid]
+        backends = cvmfs-stratum-one.cern.ch,cernvmfs.gridpp.rl.ac.uk,cvmfs.racf.bnl.gov,cernvm-webfs.cern.ch
+        cache_dir_size = 1000
+        
+        [workqueue]
+
+2. Start the master virtual machine on EC2.
+
+        ec2-run-instances $YourAmiId -n 1 -k key-$YourUserName -t m1.small -f master.context -g default -g secgroup-$YourUserName
+
+  The ``-t`` option selects the type of virtual hardware; see the Amazon website for an overview about what you can get.  You get back a reservation, which means your machine is scheduled for instantiation.  Your also get back an instance id, like ``i-123abc``.  This is in the following ``$MasterInstanceId``.  Don't forget to stop your virtual machines when you're done with ec2-terminate-instances.
