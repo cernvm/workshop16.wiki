@@ -107,6 +107,9 @@ Now it's time to create a context for the worker virtual machines.
         [amiconfig]
         plugins=cernvm workqueue
 
+        [cernvm]
+        extra_repositories = cvmws16.cern.ch|cernvm-webfs.cern.ch|LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUF2amxibElUUWJQYVJLNDhiY0FLTQpHaytvZFBMUkxqNE1lTHNOd1QwMjk3MVFpMmpuYzJLdzJCbU9OaWtlWGYvSFpvUVkzWVBIaVBkZGpGdUFFcGZXCmJRZTNkWmRIeVZuTmlOcnVYaVBXdVFlM2pFRnE0dFhreXNhaG9oZHQyM2M0cmlRajY4MTFmMUhEUGlsNnhBWE8KWHpHVE1VYnhoWXlhdzVWOHBvcCs1RTZUTENFTjBPZHBaUzhHY0wrdFh1TnpRWVh4aVdueXhROTBXbzR6aG0rbgpMUTc0b0Ewd0JRNDZDeE9BZ0lHQkdGaDE4VVppTFZZdStHYlY3cEE5T1kvVVRQVlRsS0F4V2tYYmFIQm1HQlZyCnJ6VDcvWGd5WVZyQlJtNGJVcEFnaXZ1cWNTWTVSSWJnOEpmelZlYTd2aG9CWXdNOTNTWVdMTHlQMnlMczdhQWMKVFFJREFRQUIKLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tCg==
+
         [workqueue]
         catalog_server=$MasterPrivateIp
         workqueue_project=cvmws16
