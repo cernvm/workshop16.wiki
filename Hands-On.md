@@ -64,7 +64,7 @@ We are now set to start virtual machines.  We will use contextualization to crea
         plugins=cernvm squid workqueue
         
         [squid]
-        backends = cvmfs-stratum-one.cern.ch,cernvmfs.gridpp.rl.ac.uk,cvmfs.racf.bnl.gov,cernvm-webfs.cern.ch
+        backends = cvmfs-stratum-one.cern.ch,cernvmfs.gridpp.rl.ac.uk,cvmfs.racf.bnl.gov,cernvm-webfs.cern.ch,hepvm.cern.ch
         cache_dir_size = 1000
         
         [workqueue]
@@ -74,3 +74,26 @@ We are now set to start virtual machines.  We will use contextualization to crea
         ec2-run-instances $YourAmiId -n 1 -k key-$YourUserName -t m1.small -f master.context -g default -g secgroup-$YourUserName
 
   The ``-t`` option selects the type of virtual hardware; see the Amazon website for an overview about what you can get.  You get back a reservation, which means your machine is scheduled for instantiation.  Your also get back an instance id, like ``i-123abc``.  This is in the following ``$MasterInstanceId``.  Don't forget to stop your virtual machines when you're done with ec2-terminate-instances.
+
+3.  Check the status of your virtual machine using
+
+        ec2-describe-instances $MasterInstanceId
+
+  You can run the command multiple times.  At some point, the instance should be in running state.  Now, check with
+
+        ec2-describe-instance-status $MasterInstanceId
+
+  for reachability and wait until the virtual machine is fully reachable. Finally, check with
+
+        ec2-get-console-output $MasterInstanceId
+
+for console output and wait until booting has started. You can also check you virtual machine in the web interface.
+
+4. Find out the public IP and private IP (inside Amazon network) of the master node using ``ec2-describe-instances``. Check you new virtual machine by logging in via ssh:
+
+        ssh -i key-$YourUserName.pem root@$MasterPublicIp
+
+and logout again.  As you can see, your virtual machine has been contextualized with your ssh key so that you can use it to get root access.
+
+## Start the Workers
+
