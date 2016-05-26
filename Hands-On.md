@@ -92,7 +92,7 @@ We are now set to start virtual machines.  We will use contextualization to crea
 
 for console output and wait until booting has started. You can also check you virtual machine in the web interface.
 
-4. Find out the public IP and private IP (inside Amazon network) of the master node using ``ec2-describe-instances``. Check you new virtual machine by logging in via ssh:
+4. Find out the public IP and private IP (inside Amazon network) of the master node using ``ec2-describe-instances``. We will call this ``$MasterPublicIp'' and ``$MasterPrivateIp'' in the following. Check you new virtual machine by logging in via ssh:
 
         ssh -i key-$YourUserName.pem root@$MasterPublicIp
 
