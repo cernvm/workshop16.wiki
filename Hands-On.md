@@ -39,7 +39,7 @@ For the next few steps, we will use the command line interface in CernVM:
 
 2. Create a "security group".  A security group in Amazon EC2 is a way to define firewall rules. The master node need to have certain port openings.  Once create, verify your security group using ``ec2-describe-group``.
 
-        ec2-create-group secgroup-$YourUserName -d "open TCP and UDP ports for makeflow"
+        ec2-create-group secgroup-$YourUserName -d "open TCP and UDP ports for makeflow and squid"
         ec2-authorize secgroup-$YourUserName -P tcp -p 9097
         ec2-authorize secgroup-$YourUserName -P udp -p 9097
         ec2-authorize secgroup-$YourUserName -P tcp -p 1024
@@ -50,10 +50,9 @@ For the next few steps, we will use the command line interface in CernVM:
         ec2-create-keypair key-$YourUserName > key-$YourUserName.pem
         chmod 0600 key-$YourUserName.pem
 
-4. Register the CernVM AMI (Amazon Machine Image) for your account. We will use the publicly available CernVM image on Amazon. Normally, you would also upload a CernVM image to an S3 bucket you own but we will skip this step for this tutorial.  The last command returns an AMI ID. Please write it down. This is in the following ``$YourAmiId``.
+4. Register the CernVM AMI (Amazon Machine Image) for your account. We will use the publicly available CernVM image on Amazon. Normally, you would also upload a CernVM image to an S3 bucket you own but we will skip this step for this tutorial.  The command returns an AMI ID. Please write it down. This is in the following ``$YourAmiId``.
 
-        ec2-register cernvm3/cernvm-3.6.5.x86_64.fat.manifest.xml -a x86_64  -d "CernVM image for $YourUserName" -n $YourUserName
-        ec2-describe-images
+        ec2-register cernvm3/cernvm-3.6.5.fat.manifest.xml -a x86_64  -d "CernVM image for $YourUserName" -n $YourUserName
 
 ## Start the Master
 
@@ -64,6 +63,9 @@ We are now set to start virtual machines.  We will use contextualization to crea
         [amiconfig]
         plugins=cernvm squid workqueue
         
+        [cernvm]
+        extra_repositories = cvmws16.cern.ch|http://cernvm-webfs.cern.ch/cvmfs/cvmws16.cern.ch|LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUF2amxibElUUWJQYVJLNDhiY0FLTQpHaytvZFBMUkxqNE1lTHNOd1QwMjk3MVFpMmpuYzJLdzJCbU9OaWtlWGYvSFpvUVkzWVBIaVBkZGpGdUFFcGZXCmJRZTNkWmRIeVZuTmlOcnVYaVBXdVFlM2pFRnE0dFhreXNhaG9oZHQyM2M0cmlRajY4MTFmMUhEUGlsNnhBWE8KWHpHVE1VYnhoWXlhdzVWOHBvcCs1RTZUTENFTjBPZHBaUzhHY0wrdFh1TnpRWVh4aVdueXhROTBXbzR6aG0rbgpMUTc0b0Ewd0JRNDZDeE9BZ0lHQkdGaDE4VVppTFZZdStHYlY3cEE5T1kvVVRQVlRsS0F4V2tYYmFIQm1HQlZyCnJ6VDcvWGd5WVZyQlJtNGJVcEFnaXZ1cWNTWTVSSWJnOEpmelZlYTd2aG9CWXdNOTNTWVdMTHlQMnlMczdhQWMKVFFJREFRQUIKLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tCg==
+
         [squid]
         backends = cvmfs-stratum-one.cern.ch,cernvmfs.gridpp.rl.ac.uk,cvmfs.racf.bnl.gov,cernvm-webfs.cern.ch,hepvm.cern.ch
         cache_dir_size = 1000
