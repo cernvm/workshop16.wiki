@@ -52,7 +52,7 @@ For the next few steps, we will use the command line interface in CernVM:
 
 4. Register the CernVM AMI (Amazon Machine Image) for your account. We will use the publicly available CernVM image on Amazon. Normally, you would also upload a CernVM image to an S3 bucket you own but we will skip this step for this tutorial.  The command returns an AMI ID. Please write it down. This is in the following ``$YourAmiId``.
 
-        ec2-register cernvm3/cernvm-3.6.5.fat.manifest.xml -a x86_64  -d "CernVM image for $YourUserName" -n $YourUserName
+        ec2-register cernvm3/cernvm-3.6.5.fat.manifest.xml -a x86_64 --kernel aki-919dcaf8 -d "CernVM image for $YourUserName" -n $YourUserName
 
 ## Start the Master
 
