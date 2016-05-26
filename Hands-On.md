@@ -24,6 +24,37 @@ In order to start the local CernVM:
         vagrant up
         vagrant ssh
 
-5. You are now inside the virtual machine as user ``vagrant``.  Change directory to /vagrant, which is ``$TutorialHome`` shared with your VM.
+5. You are now inside the virtual machine as user ``vagrant``.  Change directory to ``/vagrant``, which is ``$TutorialHome`` shared with your VM.
+
+## Settle in Amazon EC2
+
+To get an overview of the options, you can use ``$YourUserName`` and ``$YourPassword`` and sign in to the web console https://cvmws16.signin.aws.amazon.com/console.  The web console is also useful to watch the state of VMs and other settings.
+
+For the next few steps, we will use the command line interface in CernVM:
+
+1. Browse to ``/vagrant`` and set your access key and secret key:
+
+        export AWS_ACCESS_KEY="$YourAccessKey"
+        export AWS_SECRET_KEY="$YourSecretKey"
+
+2. Create a "security group".  A security group in Amazon EC2 is a way to define firewall rules. The master node need to have certain port openings.  Once create, verify your security group using ``ec2-describe-group``.
+
+        ec2-create-group secgroup-$YourUserName -d "open TCP and UDP ports for makeflow"
+        ec2-authorize secgroup-$YourUserName -P tcp -p 9097
+        ec2-authorize secgroup-$YourUserName -P udp -p 9097
+        ec2-authorize secgroup-$YourUserName -P tcp -p 1024
+
+3. Create an ssh keypair that lets you login to your machines once booted.  This key pair is create for all your virtual machines in this tutorial.
+
+        ec2-create-keypair key-$YourUserName > key-$YourUserName.pem
+        chmod 0600 key-$YourUserName.pem
+
+4. Register the CernVM AMI (Amazon Machine Image) for your account. We will use the publicly available CernVM image on Amazon. Normally, you would also upload a CernVM image to an S3 bucket you own but we will skip this step for this tutorial.  The last command returns an AMI ID. Please write it down. This is in the following ``$YourAmiId``.
+
+        ec2-register cernvm3/cernvm-3.6.5.x86_64.fat.manifest.xml -a x86_64  -d "CernVM image for $YourUserName" -n $YourUserName
+        ec2-describe-images
+
+
 
 ## Fleet on AWS
+
