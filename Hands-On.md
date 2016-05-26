@@ -43,6 +43,7 @@ For the next few steps, we will use the command line interface in CernVM:
         ec2-authorize secgroup-$YourUserName -P tcp -p 9097
         ec2-authorize secgroup-$YourUserName -P udp -p 9097
         ec2-authorize secgroup-$YourUserName -P tcp -p 1024
+        ec2-authorize secgroup-$YourUserName -P tcp -p 3128
 
 3. Create an ssh keypair that lets you login to your machines once booted.  This key pair is create for all your virtual machines in this tutorial.
 
@@ -97,3 +98,23 @@ and logout again.  As you can see, your virtual machine has been contextualized 
 
 ## Start the Workers
 
+Now it's time to create a context for the worker virtual machines.
+
+1. Create a file ``worker.context`` with the following content
+
+        [amiconfig]
+        plugins=cernvm workqueue
+
+        [workqueue]
+        catalog_server=$MasterPrivateIp
+        workqueue_project=cvmws16
+
+        [ucernvm-begin]
+        cvmfs_http_proxy=http://$MasterPrivateIp:3128
+        [ucernvm-end]
+
+2. Start 2 worker nodes by
+
+        ec2-run-instances $YourAmiId -n 2 -k key-$YourUserName -t m1.small -f worker.context
+
+  As with the master node, wait until you can ssh to both of the worker nodes.
