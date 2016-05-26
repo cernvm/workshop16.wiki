@@ -123,3 +123,11 @@ Now it's time to create a context for the worker virtual machines.
         ec2-run-instances $YourAmiId -n 2 -k key-$YourUserName -t m1.small -f worker.context
 
   As with the master node, wait until you can ssh to both of the worker nodes.
+
+
+## Distributed Calculation of Pi
+
+Login to the master node.  Copy the makeflow file to a local directory and run it
+
+    cp /cvmfs/cvmws16.cern.ch/mcpi/mcpi.makeflow .
+    makeflow -T wq -a -C $MasterPublicIp:9097 -N cvmws16 mcpi.makeflow
