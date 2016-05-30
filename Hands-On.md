@@ -61,10 +61,10 @@ For the next few steps, we will use the command line interface in CernVM:
 
 We are now set to start virtual machines.  We will use contextualization to create a CernVM master node and two CernVM worker nodes.
 
-1. Create a file ``master.context`` with the following content
+1. Create a file ``master.context.amiconfig`` with the following content
 
         [amiconfig]
-        plugins=cernvm squid workqueue
+        plugins=cernvm squid condor
         
         [cernvm]
         extra_repositories = cvmws16.cern.ch|cernvm-webfs.cern.ch|LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUF2amxibElUUWJQYVJLNDhiY0FLTQpHaytvZFBMUkxqNE1lTHNOd1QwMjk3MVFpMmpuYzJLdzJCbU9OaWtlWGYvSFpvUVkzWVBIaVBkZGpGdUFFcGZXCmJRZTNkWmRIeVZuTmlOcnVYaVBXdVFlM2pFRnE0dFhreXNhaG9oZHQyM2M0cmlRajY4MTFmMUhEUGlsNnhBWE8KWHpHVE1VYnhoWXlhdzVWOHBvcCs1RTZUTENFTjBPZHBaUzhHY0wrdFh1TnpRWVh4aVdueXhROTBXbzR6aG0rbgpMUTc0b0Ewd0JRNDZDeE9BZ0lHQkdGaDE4VVppTFZZdStHYlY3cEE5T1kvVVRQVlRsS0F4V2tYYmFIQm1HQlZyCnJ6VDcvWGd5WVZyQlJtNGJVcEFnaXZ1cWNTWTVSSWJnOEpmelZlYTd2aG9CWXdNOTNTWVdMTHlQMnlMczdhQWMKVFFJREFRQUIKLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tCg==
@@ -73,7 +73,24 @@ We are now set to start virtual machines.  We will use contextualization to crea
         backends = cvmfs-stratum-one.cern.ch,cernvmfs.gridpp.rl.ac.uk,cvmfs.racf.bnl.gov,cernvm-webfs.cern.ch,hepvm.cern.ch
         cache_dir_size = 1000
         
-        [workqueue]
+        [condor]
+        use_ips=true
+        lowport=41000
+        highport=42000
+        condor_user=condor
+        condor_group=condor
+        condor_secret=secret
+        uid_domain=*
+
+  Next, create a file ``master.context.cloudinit`` with the content
+
+        users:
+          - name: condor-submit
+
+  Combine the two contexts into a single file with
+
+        amiconfig-mime master.context.cloudinit:cloud-config master.context.amiconfig:amiconfig-user-data \
+          > master.context
 
 2. Start the master virtual machine on EC2.
 
@@ -108,14 +125,20 @@ Now it's time to create a context for the worker virtual machines.
 1. Create a file ``worker.context`` with the following content
 
         [amiconfig]
-        plugins=cernvm workqueue
+        plugins=cernvm condor
 
         [cernvm]
         extra_repositories = cvmws16.cern.ch|cernvm-webfs.cern.ch|LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUF2amxibElUUWJQYVJLNDhiY0FLTQpHaytvZFBMUkxqNE1lTHNOd1QwMjk3MVFpMmpuYzJLdzJCbU9OaWtlWGYvSFpvUVkzWVBIaVBkZGpGdUFFcGZXCmJRZTNkWmRIeVZuTmlOcnVYaVBXdVFlM2pFRnE0dFhreXNhaG9oZHQyM2M0cmlRajY4MTFmMUhEUGlsNnhBWE8KWHpHVE1VYnhoWXlhdzVWOHBvcCs1RTZUTENFTjBPZHBaUzhHY0wrdFh1TnpRWVh4aVdueXhROTBXbzR6aG0rbgpMUTc0b0Ewd0JRNDZDeE9BZ0lHQkdGaDE4VVppTFZZdStHYlY3cEE5T1kvVVRQVlRsS0F4V2tYYmFIQm1HQlZyCnJ6VDcvWGd5WVZyQlJtNGJVcEFnaXZ1cWNTWTVSSWJnOEpmelZlYTd2aG9CWXdNOTNTWVdMTHlQMnlMczdhQWMKVFFJREFRQUIKLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tCg==
 
-        [workqueue]
-        catalog_server=$MasterPrivateIp
-        workqueue_project=cvmws16
+        [condor]
+        condor_master=$MasterPrivateIp
+        use_ips=true
+        lowport=41000
+        highport=42000
+        condor_user=condor
+        condor_group=condor
+        condor_secret=secret
+        uid_domain=*
 
         [ucernvm-begin]
         cvmfs_http_proxy=http://$MasterPrivateIp:3128
