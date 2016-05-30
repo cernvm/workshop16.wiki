@@ -2,7 +2,7 @@
 
 ## Synopsis
 
-* Instantiate CernVM on Amazon EC2
+* Instantiate a condor cluster on Amazon EC2
 * Run a distributed analysis job using a single master node and multiple worker nodes
 * Process a master-worker workload in the cloud
 
@@ -39,10 +39,13 @@ For the next few steps, we will use the command line interface in CernVM:
 
 2. Create a "security group".  A security group in Amazon EC2 is a way to define firewall rules. The master node need to have certain port openings.  Once create, verify your security group using ``ec2-describe-group``.
 
-        ec2-create-group secgroup-$YourUserName -d "open TCP and UDP ports for makeflow and squid"
-        ec2-authorize secgroup-$YourUserName -P tcp -p 9097
-        ec2-authorize secgroup-$YourUserName -P udp -p 9097
-        ec2-authorize secgroup-$YourUserName -P tcp -p 1024
+        ec2-create-group secgroup-$YourUserName -d "open TCP and UDP ports for makeflow, condor, and squid"
+        ec2-authorize secgroup-$YourUserName -P tcp -p 9123
+        ec2-authorize secgroup-$YourUserName -P udp -p 9123
+        ec2-authorize secgroup-$YourUserName -P tcp -p 9618
+        ec2-authorize secgroup-$YourUserName -P udp -p 9618
+        ec2-authorize secgroup-$YourUserName -P tcp -p 41000-42000
+        ec2-authorize secgroup-$YourUserName -P udp -p 41000-42000
         ec2-authorize secgroup-$YourUserName -P tcp -p 3128
 
 3. Create an ssh keypair that lets you login to your machines once booted.  This key pair is create for all your virtual machines in this tutorial.
