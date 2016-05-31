@@ -184,3 +184,9 @@ Find your output in ``PI`` and a diagnostic information in ``mcpi.makeflow.condo
 
 ## Bonus: Distributed Betweeness
 
+In the following, we will use Make ow to analyze a graph of airport networks. A common analysis on graphs is to find out which of the vertices are important (for a suitable definition of "important").  A function that rates the vertices
+of a graph is called a _centrality_.  In the following, we will deal with the _betweenness centrality_. Let ``f(s, t)`` be the number of shortest paths between the vertices ``s`` and ``t`` and ``f'(s, t, v)`` the number of shortest paths between ``s`` and ``t`` via ``v``.  Betweenness is then defined as
+
+    \sum_{s, t \in V, s != t != v} f'(s, t, v) / f(s, t)
+  
+That means:  a vertex ``v`` that is on many shortest ``s - t``-paths is rated high.  Such vertices are usually hubs or router vertices such as motorway junctions. The computation of betweenness is nicely parallelizable.
