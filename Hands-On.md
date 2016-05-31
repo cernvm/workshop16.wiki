@@ -173,7 +173,7 @@ Once available, let's submit a little test job from the Condor master node.
 
 ## Distributed Calculation of Pi
 
-Login to the master node.  Copy the makeflow file to a local directory and run it
+On the master node, switch to the ``condor-submit`` user, copy the makeflow file to a local directory and run it
 
     cp /cvmfs/cvmws16.cern.ch/mcpi/mcpi.makeflow .
     makeflow -T condor mcpi.makeflow
