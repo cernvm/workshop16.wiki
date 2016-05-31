@@ -67,6 +67,7 @@ Using the information above and the [CernVM-FS documentation](http://cvmfs.readt
 * Use ``cvmfs_snapshot -a`` to pull the latest replica of this repository (and possibly others that you might set up later).
 * Check the health of your new replica.
 
+The stratum 1 server requires the WSGI apache module.  After installing, the apache server should be restarted.
 
 # Access Software with Parrot/CernVM-FS
 
