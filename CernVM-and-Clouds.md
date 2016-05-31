@@ -194,5 +194,13 @@ That means:  a vertex ``v`` that is on many shortest ``s - t``-paths is rated hi
 The computation of betweenness is nicely parallelizable.  We won't go into details but on a higher level, we can compute a value for every vertex of the graph independently (the _betweeness dependency_) and merge these values in a final step to get the betweeness of the vertices.
 
 There are three programs in /cvmfs/cvmws16.cern.ch/hubs: ``betweenness``, ``dependency``, and ``dsum``. They can be used to compute the betweenness of graphs,either in one go (``betweenness``), or by computing the dependencies of small chunks
-of vertices (``dependency``) and then summing up the partial results (``dsum``).
+of vertices (``dependency``) and then summing up the partial results (``dsum``). There are also several graphs in /cvmfs/cvmws16.cern.ch/hubs. The data is in ASCII format and represents line wise ``s - t`` pairs for numbered vertices.
+
+  * The complete graph (every node directly connected to every node) with 32 vertices
+  * A star with 32 vertices
+  * A 2d grid with 3 rows and 3 columns
+  * A [small world](https://en.wikipedia.org/wiki/Small-world_network) graph with 4096 nodes
+  * A graph representing 3219 major airports and the airline routes between them (see [http://openflights.org/data.html](http://openflights.org/data.html))
+
+
 
