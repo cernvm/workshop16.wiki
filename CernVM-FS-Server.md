@@ -26,7 +26,7 @@ Using the [CernVM-FS documentation](http://cvmfs.readthedocs.io/en/latest/), ple
 * Install ``vitetris`` from [https://ecsft.cern.ch/dist/ws16/vitetris-0.57.tar.gz](https://ecsft.cern.ch/dist/ws16/vitetris-0.57.tar.gz) in ``/cvmfs/ws16.cern.ch/platforms/$you_platform``.  Note: you might need to install ``gcc`` and/or ``make`` to successfully compile it.
 * Ensure that all sub directories of ``/cvmfs/ws16.cern.ch/platforms`` will become nested catalogs.
 * Publish and tag the new file system snapshot as ``v0.57``.  Turn off cvmfs' auto tagging feature.
-* Finally, Check the repository health
+* Finally, check the repository health
 
 ## Supporting Information
 
