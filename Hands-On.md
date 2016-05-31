@@ -177,3 +177,5 @@ On the master node, switch to the ``condor-submit`` user, copy the makeflow file
 
     cp /cvmfs/cvmws16.cern.ch/mcpi/mcpi.makeflow .
     makeflow -T condor mcpi.makeflow
+
+Find your output in ``PI`` and a diagnostic information in ``mcpi.makeflow.condorlog`` and ``mcpi.makeflow.makeflowlog``
