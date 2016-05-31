@@ -4,7 +4,6 @@
 
 * Instantiate a condor cluster on Amazon EC2
 * Run a distributed analysis job using a single master node and multiple worker nodes
-* Process a master-worker workload in the cloud
 
 ## Preparation: A Local "Command & Control" CernVM
 
