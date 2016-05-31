@@ -72,7 +72,7 @@ Using the information above and the [CernVM-FS documentation](http://cvmfs.readt
 
 In the following, we will access vitetris on ``lxplus7.cern.ch`` (or another RHEL 7 compatible host where we are not root).  When we log in to the node, we realize that ``/cvmfs/cvmws16.cern.ch`` is not available.  
 
-Download the latest version of parrot for RHEL 7 from [http://ccl.cse.nd.edu/software/downloadfiles.php](http://ccl.cse.nd.edu/software/downloadfiles.php).  Use the [CernVM documentation|http://cernvm.cern.ch/portal/filesystem/parrot] to open a bash and execute ``/cvmfs/cvmws16.cern.ch/platforms/centos7/bin/tetris``.
+Download the latest version of parrot for RHEL 7 from [http://ccl.cse.nd.edu/software/downloadfiles.php](http://ccl.cse.nd.edu/software/downloadfiles.php).  Use the [CernVM documentation](http://cernvm.cern.ch/portal/filesystem/parrot) to open a bash and execute ``/cvmfs/cvmws16.cern.ch/platforms/centos7/bin/tetris``.
 
 The HTTP proxy at CERN is ``http://ca-proxy.cern.ch:3128``.  If you are using another host where you don't know the cvmfs proxy, you can use ``DIRECT;`` instead (but please don't do it for a larger number of machines because you can overload the Stratum 1 hosts).
 
