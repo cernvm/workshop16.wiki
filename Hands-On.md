@@ -150,7 +150,7 @@ Now it's time to create a context for the worker virtual machines.
 
   As with the master node, wait until you can ssh to both of the worker nodes.
 
-## Checking Condoe
+## Checking Condor
 
 It can take a moment until the condor master and the condor workers found each other.  On the master node, you can use the commands ``condor_status`` to show the list of available worker nodes and ``condor_status -any`` to show the list of recognized services.  The condor logs are in ``/var/lib/condor/log/condor``.
 
