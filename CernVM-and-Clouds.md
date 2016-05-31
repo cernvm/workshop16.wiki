@@ -208,7 +208,7 @@ Let's go for the airport data in routes.graph.
 
 2. This time, we'll use [workqueue](http://ccl.cse.nd.edu/software/manuals/workqueue.html) worker spawned on top of condor.  To do so we run
 
-        condor_submit_workers --master-name cvmws16 4
+        condor_submit_workers --master-name cvmws16 2
 
  We use ``condor_q`` to wait for the workers to be scheduled and running.
 
