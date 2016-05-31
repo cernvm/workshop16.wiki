@@ -208,7 +208,7 @@ Let's go for the airport data in routes.graph.
 
 2. This time, we'll use [workqueue](http://ccl.cse.nd.edu/software/manuals/workqueue.html) worker spawned on top of condor.  To do so we run
 
-        condor_submit_workers --master-name cvmws16 2
+        condor_submit_workers --master-name cvmws16 4
 
  We use ``condor_q`` to wait for the workers to be scheduled and running.
 
@@ -217,4 +217,6 @@ Let's go for the airport data in routes.graph.
         cp /cvmfs/cvmws16.cern.ch/hubs/airports.makeflow .
         makeflow -T wq -N cvmws16 airports.makeflow
 
-You should have the resulting values in ``AIRPORTS``.
+This is a heavy computation and can take a while (several minutes).  You should have the resulting values in ``AIRPORTS``.
+
+In a similar way, you can calculate the betweenness of the small world graph and use the ROOT macro /cvmfs/cvmws16.cern.ch/hubs/plot_betweeness.C to verify that the betweeness is Pareto distributed.
