@@ -1,3 +1,9 @@
+# Synopsis
+
+* Install a new cvmfs repository
+* Replicate an existing repository
+* Access cvmfs repositories without root privileges
+
 # Setting up a CernVM-FS Stratum 0 Source Server
 
 In the following, we'll setup a "stratum 0" server. That is, a new repository with a new name and public key.  We'll do so in a vagrant virtual machine.  You can choose a distribution image you like best among
