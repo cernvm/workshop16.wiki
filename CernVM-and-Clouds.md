@@ -59,7 +59,7 @@ For the next few steps, we will use the command line interface in CernVM:
 
 ## Start the Master
 
-We are now set to start virtual machines.  We will use contextualization to create a CernVM master node and two CernVM worker nodes.
+We are now set to start virtual machines.  We will use contextualization to create a CernVM master node and two CernVM worker nodes.  The master node acts as a condor master, the condor submit node, and as a software cache for the worker nodes.
 
 1. Create a file ``master.context.amiconfig`` with the following content
 
