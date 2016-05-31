@@ -43,8 +43,26 @@ On **Fedora**, you need to install the RPMs manually from https://cernvm.cern.ch
 On **Ubuntu**, add ``ubuntu-xenial`` to the list of local hosts in /etc/hosts to make ``sudo`` happy.
 
 
-
 # Replication of cvmws16.cern.ch
 
+On the same server where the ``ws16.cern.ch`` repository is hosted, we are going to replicate the repository ``cvmws16.cern.ch`` that we prepared.  The Stratum 0 URL is
+
+    http://cernvm-webfs.cern.ch/cvmfs/cvmws16.cern.ch
+
+and the corresponding public key can be found under
+
+    https://ecsft.cern.ch/dist/ws16/cvmws16.cern.ch.pub
+
+## Task Details
+
+Using the information above and the [CernVM-FS documentation](http://cvmfs.readthedocs.io/en/latest/), please
+
+* Create a stratum 1 server for ``cvmws16.cern.ch``.  The repository should be owned by the current user (not by root).
+* Use ``cvmfs_snapshot -a`` to pull the latest replica of this repository (and possibly others that you might set up later).
+* Check the health of your new replica.
+
+
 # Access Software with Parrot/CernVM-FS
+
+In the following, we
 
