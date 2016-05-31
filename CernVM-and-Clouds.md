@@ -173,9 +173,15 @@ Once available, let's submit a little test job from the Condor master node.
 
 ## Distributed Calculation of Pi
 
+We calculate PI by randomly shooting points into a square with side length 2 that encloses a circle with radius
+r = 1. Of all the trial we count how many points ended up within the circle. This workload can be well parallelized. We use the [makeflow](http://ccl.cse.nd.edu/software/makeflow/) system to run this workload via condor on multiple nodes.
+
 On the master node, switch to the ``condor-submit`` user, copy the makeflow file to a local directory and run it
 
     cp /cvmfs/cvmws16.cern.ch/mcpi/mcpi.makeflow .
     makeflow -T condor mcpi.makeflow
 
-Find your output in ``PI`` and a diagnostic information in ``mcpi.makeflow.condorlog`` and ``mcpi.makeflow.makeflowlog``
+Find your output in ``PI`` and a diagnostic information in ``mcpi.makeflow.condorlog`` and ``mcpi.makeflow.makeflowlog``.  You can use `makeflow -c mcpi.makeflow` to clean up and remove the output files.
+
+## Bonus: Distributed Betweeness
+
