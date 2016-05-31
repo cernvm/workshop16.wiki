@@ -40,7 +40,7 @@ For a cvmfs stratum 0 server, you need both the ``cvmfs-server`` and the ``cvmfs
 
 On **SL 6**, use ``export LANG=`` to change the default language setting in this vagrant machine back to English.  In addition to the default yum repositories, add the EPEL repository with ``sudo yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-6.noarch.rpm``.  After you exchanged the stock kernel with the CernVM patched kernel, reboot the VM.
 
-On **CentOS 7**, you need to exchange the default kernel for a vanilla long-term kernel.  Use the ``kernel-lt`` package from the [elrepo-kernel|http://www.elrepo.org] repository.  You should also remove the stock kernel from yum updates by adding ``exclude=kernel`` to ``/etc/yum.conf``.  Once installed, make the new kernel the default with ``sudo grub2-set-default 0`` and reboot.
+On **CentOS 7**, you need to exchange the default kernel for a vanilla long-term kernel.  Use the ``kernel-lt`` package from the [elrepo-kernel](http://www.elrepo.org) repository.  You should also remove the stock kernel from yum updates by adding ``exclude=kernel`` to ``/etc/yum.conf``.  Once installed, make the new kernel the default with ``sudo grub2-set-default 0`` and reboot.
 
 On **CernVM 4**, you need to stop and disable autofs (which is enabled because CernVM is preconfigured to be a client).
 
