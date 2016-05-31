@@ -194,7 +194,7 @@ That means:  a vertex ``v`` that is on many shortest ``s - t``-paths is rated hi
 The computation of betweenness is nicely parallelizable.  We won't go into details but on a higher level, we can compute a value for every vertex of the graph independently (the _betweeness dependency_) and merge these values in a final step to get the betweeness of the vertices.
 
 There are three programs in /cvmfs/cvmws16.cern.ch/hubs: ``betweenness``, ``dependency``, and ``dsum``. They can be used to compute the betweenness of graphs,either in one go (``betweenness``), or by computing the dependencies of small chunks
-of vertices (``dependency``) and then summing up the partial results (``dsum``). There are also several graphs in /cvmfs/cvmws16.cern.ch/hubs. The data is in ASCII format and represents line wise ``s - t`` pairs for numbered vertices.
+of vertices (``dependency``) and then summing up the partial results (``dsum``). There are also several graphs in /cvmfs/cvmws16.cern.ch/hubs. The data is in ASCII format and represents linewise ``s - t`` pairs for numbered vertices.
 
   * The complete graph (every node directly connected to every node) with 32 vertices
   * A star with 32 vertices
@@ -202,5 +202,19 @@ of vertices (``dependency``) and then summing up the partial results (``dsum``).
   * A [small world](https://en.wikipedia.org/wiki/Small-world_network) graph with 4096 nodes
   * A graph representing 3219 major airports and the airline routes between them (see [http://openflights.org/data.html](http://openflights.org/data.html))
 
+Let's go for the airport data in routes.graph.
 
+1. On the master node, switch to the ``condor-submit`` user with ``su - condor-submit``
 
+2. This time, we'll use [workqueue](http://ccl.cse.nd.edu/software/manuals/workqueue.html) worker spawned on top of condor.  To do so we run
+
+        condor_submit_workers --master-name cvmws16 2
+
+ We use ``condor_q`` to wait for the workers to be scheduled and running.
+
+3. Copy the makeflow steering file to a local directory and start it
+
+        cp /cvmfs/cvmws16.cern.ch/hubs/airports.makeflow .
+        makeflow -T wq -N cvmws16 airports.makeflow
+
+You should have the resulting values in ``AIRPORTS``.
