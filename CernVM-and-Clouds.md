@@ -189,4 +189,10 @@ of a graph is called a _centrality_.  In the following, we will deal with the _b
 
     \sum_{s, t \in V, s != t != v} f'(s, t, v) / f(s, t)
   
-That means:  a vertex ``v`` that is on many shortest ``s - t``-paths is rated high.  Such vertices are usually hubs or router vertices such as motorway junctions. The computation of betweenness is nicely parallelizable.
+That means:  a vertex ``v`` that is on many shortest ``s - t``-paths is rated high.  Such vertices are usually hubs or router vertices such as motorway junctions. 
+
+The computation of betweenness is nicely parallelizable.  We won't go into details but on a higher level, we can compute a value for every vertex of the graph independently (the _betweeness dependency_) and merge these values in a final step to get the betweeness of the vertices.
+
+There are three programs in /cvmfs/cvmws16.cern.ch/hubs: ``betweenness``, ``dependency``, and ``dsum``. They can be used to compute the betweenness of graphs,either in one go (``betweenness``), or by computing the dependencies of small chunks
+of vertices (``dependency``) and then summing up the partial results (``dsum``).
+
