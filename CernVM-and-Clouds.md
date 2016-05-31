@@ -215,7 +215,7 @@ Let's go for the airport data in routes.graph.
 3. Copy the makeflow steering file to a local directory and start it
 
         cp /cvmfs/cvmws16.cern.ch/hubs/airports.makeflow .
-        makeflow -T wq -N cvmws16 airports.makeflow
+        makeflow -T wq -p 9123 -N cvmws16 airports.makeflow
 
 This is a heavy computation and can take a while (several minutes).  You should have the resulting values in ``AIRPORTS``.
 
