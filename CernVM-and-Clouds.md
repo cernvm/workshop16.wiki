@@ -15,11 +15,9 @@ In order to start the local CernVM:
 
 1. Install vagrant
 2. Open a terminal on your laptop, create a new directory for this tutorial (``$TutorialHome``) and change to it
-3. Download the CernVM vagrant image from http://cernvm.cern.ch/releases/production/cernvm-3.6.5.box
 4. Run within the ``$TutorialHome`` directory:
 
-        vagrant vagrant box add --name cernvm cernvm-3.6.5.box
-        vagrant init cernvm
+        vagrant init cernvm/3-prod
         vagrant up
         vagrant ssh
 
