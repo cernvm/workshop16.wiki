@@ -78,9 +78,7 @@ The HTTP proxy at CERN is ``http://ca-proxy.cern.ch:3128``.  If you are using an
 
 # Suggested Steps
 
-
-## Suggested Steps
-
 [https://github.com/cernvm/workshop16/blob/gh-pages/hands-on-cvmfs.txt](https://github.com/cernvm/workshop16/blob/gh-pages/hands-on-cvmfs.txt)
+
 [https://github.com/cernvm/workshop16/blob/gh-pages/hands-on-parrot.txt](https://github.com/cernvm/workshop16/blob/gh-pages/hands-on-parrot.txt)
 
