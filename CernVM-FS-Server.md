@@ -48,7 +48,6 @@ On **Fedora**, you need to install the RPMs manually from https://cernvm.cern.ch
 
 On **Ubuntu**, add ``ubuntu-xenial`` to the list of local hosts in /etc/hosts to make ``sudo`` happy.
 
-
 # Replication of cvmws16.cern.ch
 
 On the same server where the ``ws16.cern.ch`` repository is hosted, we are going to replicate the repository ``cvmws16.cern.ch`` that we prepared.  The Stratum 0 URL is
@@ -77,5 +76,11 @@ Download the latest version of parrot for RHEL 7 from [http://ccl.cse.nd.edu/sof
 
 The HTTP proxy at CERN is ``http://ca-proxy.cern.ch:3128``.  If you are using another host where you don't know the cvmfs proxy, you can use ``DIRECT;`` instead (but please don't do it for a larger number of machines because you can overload the Stratum 1 hosts).
 
+# Suggested Steps
 
+
+## Suggested Steps
+
+[https://github.com/cernvm/workshop16/blob/gh-pages/hands-on-cvmfs.txt](https://github.com/cernvm/workshop16/blob/gh-pages/hands-on-cvmfs.txt)
+[https://github.com/cernvm/workshop16/blob/gh-pages/hands-on-parrot.txt](https://github.com/cernvm/workshop16/blob/gh-pages/hands-on-parrot.txt)
 
