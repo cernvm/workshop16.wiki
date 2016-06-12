@@ -2,7 +2,7 @@
 
 ## Synopsis
 
-* Instantiate a condor cluster on Amazon EC2
+* Instantiate a condor cluster on Amazon EC2 or CERN OpenStack
 * Run a distributed analysis job using a single master node and multiple worker nodes
 
 ## Preparation: A Local "Command & Control" CernVM
@@ -10,6 +10,8 @@
 Amazon EC2 comes with a web interface and with a command line interface.  For this tutorial, you have got an Amazon EC2 user name (cvmws16-XX) as well as a password, an API access key, and a corresponding secret key.  This will be in the following ``$YourUserName``, ``$YourPassword``, ``$YourAccessKey``, ``$YourSecretKey``. The password is required for web login. The access key and the secret key are required for the command line interface.
 
 The Amazon EC2 command line interface tools are installed in CernVM.  We will use a CernVM on the local laptop to start more virtual machines on Amazon EC2.  We want to start a master-worker setup, consisting of 1 makeflow master node and 2 makeflow worker nodes.
+
+The situation is similar for CERN OpenStack.  To access the OpenStack cloud, we can use the ``nova`` and ``glance`` tools that are installed in CernVM.  In order to access OpenStack, [subscribe to the service](https://clouddocs.web.cern.ch/clouddocs/tutorial_using_a_browser/subscribe_to_the_cloud_service.html) and download from the [web interface](https://openstack.cern.ch) under ``Access & Security``, ``API Access`` your OpenStack RC file.
 
 In order to start the local CernVM:
 
