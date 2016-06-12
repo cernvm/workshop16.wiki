@@ -108,7 +108,9 @@ We are now set to start virtual machines.  We will use contextualization to crea
 
         ec2-run-instances $YourAmiId -n 1 -k key-$YourUserName -t m1.small -f master.context -g default -g secgroup-$YourUserName
 
-  The ``-t`` option selects the type of virtual hardware; see the Amazon website for an overview about what you can get.  You get back a reservation, which means your machine is scheduled for instantiation.  Your also get back an instance id, like ``i-123abc``.  This is in the following ``$MasterInstanceId``.  Don't forget to stop your virtual machines when you're done with ec2-terminate-instances.
+  The ``-t`` option selects the type of virtual hardware; see the Amazon website for an overview about what you can get.  You get back a reservation, which means your machine is scheduled for instantiation.  Your also get back an instance id, like ``i-123abc``.  This is in the following ``$MasterInstanceId``.  
+
+  Don't forget to stop your virtual machines when you're done with ``ec2-terminate-instances`` or ``nova delete``.
 
 3.  Check the status of your virtual machine using
 
