@@ -60,6 +60,11 @@ For the next few steps, we will use the command line interface in CernVM:
 
 Using your downloaded OpenStack RC file, follow the [CernVM instructions](http://cernvm.cern.ch/portal/openstack) to upload a CernVM image to your project.  Just stop after the ``glance image-create`` command, the ``nova boot`` command to start the master is part of the next section.
 
+Create a key pair with
+
+    ssh-keygen -f key-$YourUserName.pem -N ""
+    nova keypair-add --pub-key key-$YourUserName.pem.pub key-$YourUserName
+
 ## Start the Master
 
 We are now set to start virtual machines.  We will use contextualization to create a CernVM master node and two CernVM worker nodes.  The master node acts as a condor master, the condor submit node, and as a software cache for the worker nodes.
@@ -95,7 +100,11 @@ We are now set to start virtual machines.  We will use contextualization to crea
         amiconfig-mime master.context.cloudinit:cloud-config master.context.amiconfig:amiconfig-user-data \
           > master.context
 
-2. Start the master virtual machine on EC2.
+2. Start the master virtual machine.  For OpenStack, run
+
+        nova boot vm-$YourUserName-00 --image "CernVM 3" --flavor m2.small --key-name key-$YourUserName --user-data master.context
+
+  For EC2, run
 
         ec2-run-instances $YourAmiId -n 1 -k key-$YourUserName -t m1.small -f master.context -g default -g secgroup-$YourUserName
 
