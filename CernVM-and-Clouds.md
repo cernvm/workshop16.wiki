@@ -56,6 +56,10 @@ For the next few steps, we will use the command line interface in CernVM:
 
         ec2-register cernvm3/cernvm-3.6.5.fat.manifest.xml -a x86_64 --kernel aki-919dcaf8 -d "CernVM image for $YourUserName" -n $YourUserName
 
+## Settle in CERN OpenStack
+
+Using your downloaded OpenStack RC file, follow the [CernVM instructions](http://cernvm.cern.ch/portal/openstack) to upload a CernVM image to your project.  Just stop after the ``glance image-create`` command, the ``nova boot`` command to start the master is part of the next section.
+
 ## Start the Master
 
 We are now set to start virtual machines.  We will use contextualization to create a CernVM master node and two CernVM worker nodes.  The master node acts as a condor master, the condor submit node, and as a software cache for the worker nodes.
