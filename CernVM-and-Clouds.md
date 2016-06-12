@@ -112,9 +112,13 @@ We are now set to start virtual machines.  We will use contextualization to crea
 
 3.  Check the status of your virtual machine using
 
+        nova list --name vm-$YourUserName-00
+
+  for OpenStack or for EC2
+
         ec2-describe-instances $MasterInstanceId
 
-  You can run the command multiple times.  At some point, the instance should be in running state.  Now, check with
+  You can run the command multiple times.  At some point, the instance should be in "running" state (EC2) or "active" state (OpenStack).  Only on EC2, check with
 
         ec2-describe-instance-status $MasterInstanceId
 
@@ -124,7 +128,7 @@ We are now set to start virtual machines.  We will use contextualization to crea
 
 for console output and wait until booting has started. You can also check you virtual machine in the web interface.
 
-4. Find out the public IP and private IP (inside Amazon network) of the master node using ``ec2-describe-instances``. We will call this ``$MasterPublicIp'' and ``$MasterPrivateIp'' in the following. Check you new virtual machine by logging in via ssh:
+4. Find out the public IP and private IP (inside Amazon network) of the master node using ``ec2-describe-instances`` or ``nova list``. We will call this ``$MasterPublicIp'' and ``$MasterPrivateIp'' in the following.  For OpenStack, there is only one IP which we can use interchangeably for public and private IP.  Check you new virtual machine by logging in via ssh:
 
         ssh -i key-$YourUserName.pem root@$MasterPublicIp
 
@@ -159,6 +163,11 @@ Now it's time to create a context for the worker virtual machines.
 2. Start 2 worker nodes by
 
         ec2-run-instances $YourAmiId -n 2 -k key-$YourUserName -t m1.small -f worker.context -g default -g secgroup-$YourUserName
+
+  or
+
+        nova boot vm-$YourUserName-01 --image "CernVM 3" --flavor m2.small --key-name key-$YourUserName --user-data worker.context
+        nova boot vm-$YourUserName-02 --image "CernVM 3" --flavor m2.small --key-name key-$YourUserName --user-data worker.context
 
   As with the master node, wait until you can ssh to both of the worker nodes.
 
